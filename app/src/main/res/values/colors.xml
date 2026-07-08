@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="purple_primary">#6200EE</color>
+    <color name="purple_light">#E8E0F7</color>
+    <color name="background_app">#F8F4FF</color>
+
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_body">#333333</color>
+    <color name="text_secondary">#555555</color>
+    <color name="text_muted">#666666</color>
+    <color name="text_hint">#999999</color>
+    <color name="divider">#E0E0E0</color>
+
+    <color name="icon_gray">#757575</color>
+    <color name="delete_red">#E53935</color>
+
+    <color name="cat_ciencia">#00897B</color>
+    <color name="cat_tecnologia">#1565C0</color>
+    <color name="cat_historia">#E65100</color>
+    <color name="cat_matematicas">#C2185B</color>
+</resources>
