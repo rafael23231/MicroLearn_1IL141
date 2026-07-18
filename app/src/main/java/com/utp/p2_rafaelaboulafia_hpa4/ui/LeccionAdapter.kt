@@ -45,9 +45,7 @@ class LeccionAdapter(
             ColorStateList.valueOf(CategoriaEstilo.color(leccion.categoria))
         holder.tvEmoji.text     = CategoriaEstilo.emoji(leccion.categoria)
 
-        // Imagen del articulo traida de Wikipedia. Se muestra la imagen y se
-        // oculta el emoji; si el articulo no tiene imagen, se usa el emoji.
-        // Wikimedia exige un User-Agent descriptivo o devuelve 403 en la imagen.
+        // Imagen de Wikipedia si existe, si no el emoji. User-Agent obligatorio o da 403.
         if (leccion.imagenUrl.isNotBlank()) {
             holder.ivImagen.visibility = View.VISIBLE
             holder.tvEmoji.visibility  = View.GONE

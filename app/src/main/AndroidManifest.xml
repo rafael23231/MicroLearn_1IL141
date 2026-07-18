@@ -4,6 +4,8 @@
 
     <!-- Necesario para consumir la API de Wikipedia -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Necesario para detectar si hay conexion (modo sin conexion del feed) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
     <!-- Necesario para que resolveActivity() funcione en Android 11+ (API 30+) -->
     <queries>
@@ -62,6 +64,11 @@
         <!-- Perfil del usuario — SharedPreferences -->
         <activity
             android:name=".ui.PerfilActivity"
+            android:exported="false"/>
+
+        <!-- Racha y logros de gamificacion -->
+        <activity
+            android:name=".ui.LogrosActivity"
             android:exported="false"/>
 
     </application>

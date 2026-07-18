@@ -34,6 +34,7 @@ class FeedActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_feed)
+        findViewById<View>(R.id.toolbar).aplicarInsetStatusBar()
 
         configurarRecyclerView()
         configurarObservadores()
@@ -49,9 +50,20 @@ class FeedActivity : AppCompatActivity() {
             onCompartir      = { leccion -> compartirLeccion(leccion) }
         )
         findViewById<RecyclerView>(R.id.rvFeed).apply {
-            layoutManager = LinearLayoutManager(this@FeedActivity)
+            val layout = LinearLayoutManager(this@FeedActivity)
+            layoutManager = layout
             adapter       = this@FeedActivity.adapter
             PagerSnapHelper().attachToRecyclerView(this) // snap tipo TikTok: una leccion por pantalla
+
+            // Al acercarse al final, pide la siguiente pagina (feed infinito).
+            addOnScrollListener(object : RecyclerView.OnScrollListener() {
+                override fun onScrolled(rv: RecyclerView, dx: Int, dy: Int) {
+                    val ultimaVisible = layout.findLastVisibleItemPosition()
+                    if (ultimaVisible >= this@FeedActivity.adapter.itemCount - 3) {
+                        vm.cargarMasLecciones()
+                    }
+                }
+            })
         }
     }
 
@@ -74,6 +86,18 @@ class FeedActivity : AppCompatActivity() {
             }
         }
         lifecycleScope.launch {
+            vm.cargandoMas.collect { cargandoMas ->
+                findViewById<View>(R.id.layoutCargandoMas).visibility =
+                    if (cargandoMas) View.VISIBLE else View.GONE
+            }
+        }
+        lifecycleScope.launch {
+            vm.sinConexion.collect { sinConexion ->
+                findViewById<View>(R.id.tvSinConexion).visibility =
+                    if (sinConexion) View.VISIBLE else View.GONE
+            }
+        }
+        lifecycleScope.launch {
             vm.mensaje.collect { msg ->
                 if (msg != null) {
                     Toast.makeText(this@FeedActivity, msg, Toast.LENGTH_SHORT).show()
@@ -89,8 +113,9 @@ class FeedActivity : AppCompatActivity() {
             setOnItemSelectedListener { item ->
                 when (item.itemId) {
                     R.id.nav_feed      -> true
-                    R.id.nav_guardados -> { startActivity(Intent(this@FeedActivity, GuardadosActivity::class.java)); false }
-                    R.id.nav_perfil    -> { startActivity(Intent(this@FeedActivity, PerfilActivity::class.java)); false }
+                    R.id.nav_guardados -> { irATab(GuardadosActivity::class.java); false }
+                    R.id.nav_logros    -> { irATab(LogrosActivity::class.java); false }
+                    R.id.nav_perfil    -> { irATab(PerfilActivity::class.java); false }
                     else               -> false
                 }
             }

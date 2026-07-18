@@ -11,8 +11,8 @@
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/purple_primary"
-        android:padding="4dp"
+        android:background="@color/paper"
+        android:padding="16dp"
         app:navigationIcon="@drawable/ic_arrow_back"
         app:navigationContentDescription="Volver"
         app:layout_constraintEnd_toEndOf="parent"
@@ -94,6 +94,57 @@
                 android:textColor="@color/text_body"
                 android:lineSpacingMultiplier="1.6"
                 android:layout_marginBottom="24dp"/>
+
+            <!-- Mini-quiz generado a partir del propio contenido de la leccion -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="1dp"
+                app:cardBackgroundColor="@color/surface_card">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🧠 Pon a prueba lo que aprendiste"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/ink"
+                        android:layout_marginBottom="14dp"/>
+
+                    <LinearLayout
+                        android:id="@+id/containerQuiz"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnComprobarQuiz"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Comprobar respuestas"
+                        app:cornerRadius="12dp"
+                        android:layout_marginTop="8dp"/>
+
+                    <TextView
+                        android:id="@+id/tvResultadoQuiz"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:visibility="gone"
+                        android:layout_marginTop="12dp"/>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </ScrollView>

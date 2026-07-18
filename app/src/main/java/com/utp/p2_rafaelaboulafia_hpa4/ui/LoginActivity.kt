@@ -20,8 +20,10 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+        findViewById<android.view.View>(R.id.root).aplicarInsetStatusBar()
 
         val prefs = PrefsRepository(this)
+        prefs.registrarActividadDiaria()
 
         if (prefs.isOnboardingHecho()) {
             startActivity(Intent(this, FeedActivity::class.java))

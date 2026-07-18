@@ -4,6 +4,7 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -24,6 +25,7 @@ class PerfilActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_perfil)
+        findViewById<View>(R.id.toolbar).aplicarInsetStatusBar()
 
         val etNombre             = findViewById<TextInputEditText>(R.id.etNombre)
         val btnGuardarNombre     = findViewById<MaterialButton>(R.id.btnGuardarNombre)
@@ -87,8 +89,9 @@ class PerfilActivity : AppCompatActivity() {
             selectedItemId = R.id.nav_perfil
             setOnItemSelectedListener { item ->
                 when (item.itemId) {
-                    R.id.nav_feed      -> { startActivity(Intent(this@PerfilActivity, FeedActivity::class.java)); false }
-                    R.id.nav_guardados -> { startActivity(Intent(this@PerfilActivity, GuardadosActivity::class.java)); false }
+                    R.id.nav_feed      -> { irATab(FeedActivity::class.java); false }
+                    R.id.nav_guardados -> { irATab(GuardadosActivity::class.java); false }
+                    R.id.nav_logros    -> { irATab(LogrosActivity::class.java); false }
                     R.id.nav_perfil    -> true
                     else               -> false
                 }

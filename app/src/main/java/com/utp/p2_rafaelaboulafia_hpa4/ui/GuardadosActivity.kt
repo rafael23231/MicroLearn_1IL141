@@ -23,6 +23,7 @@ class GuardadosActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_guardados)
+        findViewById<View>(R.id.toolbar).aplicarInsetStatusBar()
 
         configurarRecyclerView()
         configurarObservadores()
@@ -58,9 +59,10 @@ class GuardadosActivity : AppCompatActivity() {
             selectedItemId = R.id.nav_guardados
             setOnItemSelectedListener { item ->
                 when (item.itemId) {
-                    R.id.nav_feed      -> { startActivity(Intent(this@GuardadosActivity, FeedActivity::class.java)); false }
+                    R.id.nav_feed      -> { irATab(FeedActivity::class.java); false }
                     R.id.nav_guardados -> true
-                    R.id.nav_perfil    -> { startActivity(Intent(this@GuardadosActivity, PerfilActivity::class.java)); false }
+                    R.id.nav_logros    -> { irATab(LogrosActivity::class.java); false }
+                    R.id.nav_perfil    -> { irATab(PerfilActivity::class.java); false }
                     else               -> false
                 }
             }

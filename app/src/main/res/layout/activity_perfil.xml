@@ -11,8 +11,8 @@
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/purple_primary"
-        android:padding="4dp"
+        android:background="@color/paper"
+        android:padding="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -20,8 +20,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="👤 Mi Perfil"
-            android:textColor="@color/white"
+            android:text="Mi Perfil"
+            android:textColor="@color/ink"
             android:textSize="20sp"
             android:textStyle="bold"/>
 
@@ -58,7 +58,7 @@
                 android:layout_height="wrap_content"
                 android:text="Nombre de usuario"
                 android:textSize="13sp"
-                android:textColor="@color/purple_primary"
+                android:textColor="@color/accent_bar"
                 android:textStyle="bold"
                 android:layout_marginBottom="8dp"/>
 
@@ -101,7 +101,7 @@
                 android:layout_height="wrap_content"
                 android:text="Mis categorías de interés"
                 android:textSize="13sp"
-                android:textColor="@color/purple_primary"
+                android:textColor="@color/accent_bar"
                 android:textStyle="bold"
                 android:layout_marginBottom="12dp"/>
 
@@ -137,7 +137,7 @@
                 android:layout_height="wrap_content"
                 android:text="Sobre MicroLearn"
                 android:textSize="13sp"
-                android:textColor="@color/purple_primary"
+                android:textColor="@color/accent_bar"
                 android:textStyle="bold"
                 android:layout_marginBottom="12dp"/>
 

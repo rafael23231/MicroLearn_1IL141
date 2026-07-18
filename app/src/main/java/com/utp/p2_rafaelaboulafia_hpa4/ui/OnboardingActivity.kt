@@ -26,6 +26,7 @@ class OnboardingActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_onboarding)
+        findViewById<android.view.View>(R.id.root).aplicarInsetStatusBar()
 
         val chipGroup    = findViewById<ChipGroup>(R.id.chipGroupCategorias)
         val btnContinuar = findViewById<MaterialButton>(R.id.btnContinuar)

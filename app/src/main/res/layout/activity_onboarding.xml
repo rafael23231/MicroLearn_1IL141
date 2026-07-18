@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
+    android:id="@+id/root"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -68,7 +69,7 @@
             android:layout_height="wrap_content"
             android:text="✨ ¡Puedes cambiar tus intereses después desde tu perfil!"
             android:textSize="13sp"
-            android:textColor="@color/purple_primary"
+            android:textColor="@color/accent_bar"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="24dp"
             app:layout_constraintStart_toStartOf="parent"

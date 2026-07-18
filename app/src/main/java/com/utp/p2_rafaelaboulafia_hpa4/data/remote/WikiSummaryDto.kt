@@ -4,7 +4,8 @@ package com.utp.p2_rafaelaboulafia_hpa4.data.remote
 data class WikiSummaryDto(
     val title: String,
     val extract: String?,
-    val thumbnail: WikiThumbnail?
+    val thumbnail: WikiThumbnail?,
+    val type: String?
 )
 
 data class WikiThumbnail(
